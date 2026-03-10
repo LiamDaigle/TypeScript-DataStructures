@@ -6,7 +6,6 @@ afterEach(() => {
     list.clear();
 })
 
-//Insert empty list
 test("insert into empty list", () => {
     const val = "testValue";
     list.insert(val);
@@ -14,7 +13,7 @@ test("insert into empty list", () => {
     expect(list.getHead()?.val).toBe(val)
     expect(list.getTail()?.val).toBe(val)
 })
-//Insert list with one value
+
 test("insert into one element list", () => {
     const val = "testValue";
     const val2 = "testValueTwo"
@@ -26,7 +25,6 @@ test("insert into one element list", () => {
     expect(list.getTail()?.val).toBe(val2)
 })
 
-//Find element at beginning of list (head)
 test("find element that exists at beginning of list", () => {
     const values = ["one", "two","three","four","five","six"]
     values.forEach((el) => list.insert(el))
@@ -36,7 +34,7 @@ test("find element that exists at beginning of list", () => {
 
     expect(result).not.toBeNull()
 })
-//Find element at end of list (tail)
+
 test("find element that exists at end of list", () => {
     const values = ["one", "two","three","four","five","six"]
     values.forEach((el) => list.insert(el))
@@ -46,7 +44,7 @@ test("find element that exists at end of list", () => {
 
     expect(result).not.toBeNull()
 })
-//Find element that exists
+
 test("find element that exists", () => {
     const values = ["one", "two","three","four","five","six"]
     values.forEach((el) => list.insert(el))
@@ -56,7 +54,7 @@ test("find element that exists", () => {
 
     expect(result).not.toBeNull()
 })
-//Find element that does not exist
+
 test("find element that does not exist", () => {
     const values = ["one", "two","three","four","five","six"]
     values.forEach((el) => list.insert(el))
@@ -67,7 +65,6 @@ test("find element that does not exist", () => {
     expect(result).toBeNull()
 })
 
-//Find on empty list
 test("find element in empty list", () => {
     const toFind = "one";
     const result = list.find(toFind)
@@ -75,7 +72,6 @@ test("find element in empty list", () => {
     expect(result).toBeNull()
 })
 
-//Deleting by position < 0
 test("deleting by position < 0", () => {
     const values = ["one", "two","three","four","five","six"]
     const listSizeBeforeDeletion = values.length;
@@ -85,7 +81,7 @@ test("deleting by position < 0", () => {
 
     expect(list.getSize()).toBe(listSizeBeforeDeletion);
 })
-//Deleting by position >= size
+
 test("deleting by postion greater than or equal to the size of the list", () => {
     const values = ["one", "two","three","four","five","six"]
     const listSizeBeforeDeletion = values.length;
@@ -97,18 +93,16 @@ test("deleting by postion greater than or equal to the size of the list", () => 
     expect(list.getSize()).toBe(listSizeBeforeDeletion);
 })
 
-//Deleting by value on empty list
 test("deleting by value on empty list", () => {
     list.delete("one");
     expect(list.getSize()).toBe(0);
 })
-//Deleting by position on empty list
+
 test("deleting by position on empty list", () => {
     list.deleteAt(0);
     expect(list.getSize()).toBe(0);
 })
 
-//Deleting by value on one element list
 test("deleting by value on one element list", () => {
     const val = "one"
     list.insert(val);
@@ -118,7 +112,7 @@ test("deleting by value on one element list", () => {
     expect(list.getTail()).toBeNull()
     expect(list.getSize()).toBe(0)
 })
-//Deleting by position on one element list
+
 test("deleting by position on one element list", () => {
     const val = "one"
     list.insert(val);
@@ -129,7 +123,6 @@ test("deleting by position on one element list", () => {
     expect(list.getSize()).toBe(0)
 })
 
-//Deleting tail by value on list size > 1
 test("deleting tail by value on list of size > 1", () => {
     const values = ["one", "two","three","four","five","six"]
     const listSizeBeforeDeletion = values.length;
@@ -144,7 +137,7 @@ test("deleting tail by value on list of size > 1", () => {
     expect(headValue).toBe("five");
     expect(list.getSize()).toBe(listSizeBeforeDeletion - 1)
 })
-//Deleting head by value on list size > 1
+
 test("deleting head by value on list of size > 1", () => {
     const values = ["one", "two","three","four","five","six"]
     const listSizeBeforeDeletion = values.length;
@@ -160,7 +153,6 @@ test("deleting head by value on list of size > 1", () => {
     expect(list.getSize()).toBe(listSizeBeforeDeletion - 1)
 })
 
-//Deleting tail by position on list size > 1
 test("deleting tail by position on list of size > 1", () => {
     const values = ["one", "two","three","four","five","six"]
     const listSizeBeforeDeletion = values.length;
@@ -175,7 +167,7 @@ test("deleting tail by position on list of size > 1", () => {
     expect(headValue).toBe("five");
     expect(list.getSize()).toBe(listSizeBeforeDeletion - 1)
 })
-//Deleting head by position on list size > 1
+
 test("deleting head by position on list of size > 1", () => {
     const values = ["one", "two","three","four","five","six"]
     const listSizeBeforeDeletion = values.length;
@@ -190,7 +182,7 @@ test("deleting head by position on list of size > 1", () => {
     expect(headValue).toBe("two");
     expect(list.getSize()).toBe(listSizeBeforeDeletion - 1)
 })
-//Deleting regular node by value
+
 test("deleting regular node by value", () => {
     const values = ["one", "two","three","four","five","six"]
     const listSizeBeforeDeletion = values.length;
@@ -200,7 +192,7 @@ test("deleting regular node by value", () => {
 
     expect(list.getSize()).toBe(listSizeBeforeDeletion - 1)
 })
-//Deleting regular node by position
+
 test("deleting regular node by position", () => {
     const values = ["one", "two","three","four","five","six"]
     const listSizeBeforeDeletion = values.length;
@@ -211,7 +203,6 @@ test("deleting regular node by position", () => {
     expect(list.getSize()).toBe(listSizeBeforeDeletion - 1)
 })
 
-//Head is null on clear
 test("clear method empties the list", () => {
     const values = ["one", "two","three","four","five","six"]
     const listSizeBeforeDeletion = values.length;
