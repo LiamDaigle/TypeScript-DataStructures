@@ -1,0 +1,11 @@
+# Ignore everything
+*
+
+# Keep these:
+!package.json
+!package-lock.json
+!tsconfig.json
+!.gitignore
+!src/
+!src/**
+src/index.ts
